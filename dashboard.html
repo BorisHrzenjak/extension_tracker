@@ -3,20 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Extension Tracker Dashboard</title>
+    <title>Extension Tracker</title>
     <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
     <div class="container">
         <header>
+            <div class="header-titlebar">
+                <div class="win-dots">
+                    <span class="d-red"></span>
+                    <span class="d-yellow"></span>
+                    <span class="d-green"></span>
+                </div>
+                <div class="titlebar-center">
+                    <span class="hl">extension-tracker</span> — chrome extension monitor
+                </div>
+                <div class="titlebar-right">dashboard</div>
+            </div>
             <div class="header-content">
-                <h1>🔍 Extension Tracker Dashboard</h1>
-                <p class="subtitle">Detailed analysis of all installed Chrome extensions</p>
+                <h1>Extension Tracker</h1>
+                <p class="subtitle">chrome extension monitor · resource usage · permissions</p>
             </div>
             <div class="header-stats">
                 <div class="stat-card">
                     <span class="stat-number" id="total-extensions">0</span>
-                    <span class="stat-label">Total Extensions</span>
+                    <span class="stat-label">Total</span>
                 </div>
                 <div class="stat-card">
                     <span class="stat-number" id="active-extensions">0</span>
@@ -35,7 +46,7 @@
 
         <div class="controls">
             <div class="search-box">
-                <input type="text" id="search-input" placeholder="🔍 Search extensions...">
+                <input type="text" id="search-input" placeholder="search extensions...">
             </div>
             <div class="filters">
                 <button class="filter-btn active" data-filter="all">All</button>
@@ -43,9 +54,9 @@
                 <button class="filter-btn" data-filter="disabled">Disabled</button>
             </div>
             <div class="actions">
-                <button id="advanced-filter-toggle" class="action-btn">⚙️ Filters</button>
-                <button id="refresh-btn" class="action-btn">🔄 Refresh</button>
-                <button id="export-btn" class="action-btn">📥 Export JSON</button>
+                <button id="advanced-filter-toggle" class="action-btn">[ Filters ]</button>
+                <button id="refresh-btn" class="action-btn">[ Refresh ]</button>
+                <button id="export-btn" class="action-btn">[ Export ]</button>
             </div>
         </div>
 
@@ -92,7 +103,7 @@
                         <option value="none">No Processes</option>
                     </select>
                 </div>
-                <button id="clear-filters-btn" class="action-btn">✕ Clear All</button>
+                <button id="clear-filters-btn" class="action-btn">[ Clear ]</button>
             </div>
             <div class="filter-result-count" id="filter-result-count"></div>
         </div>
@@ -100,9 +111,9 @@
         <div class="dashboard-grid">
             <div class="main-content">
                 <div class="section-header">
-                    <h2>📦 Installed Extensions</h2>
+                    <h2>Installed Extensions</h2>
                     <div class="sort-controls">
-                        <label>Sort by:</label>
+                        <label>sort:</label>
                         <select id="sort-select">
                             <option value="name">Name</option>
                             <option value="size">Size</option>
@@ -120,7 +131,7 @@
 
             <div class="sidebar">
                 <div class="chart-container">
-                    <h3>📊 Resource Usage</h3>
+                    <h3>Resource Usage</h3>
                     <div id="resource-chart" class="simple-chart">
                         <div class="chart-bar">
                             <div class="bar enabled" id="enabled-bar"></div>
@@ -132,9 +143,9 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="chart-container">
-                    <h3>🎯 Permission Levels</h3>
+                    <h3>Permission Levels</h3>
                     <div id="type-chart" class="permission-levels">
                         <div class="level-item">
                             <span class="level-label">Low (&lt; 3)</span>
@@ -155,7 +166,7 @@
                 </div>
 
                 <div class="permissions-summary">
-                    <h3>🔐 Common Permissions</h3>
+                    <h3>Common Permissions</h3>
                     <div id="permissions-list">
                         <!-- Permissions will be listed here -->
                     </div>

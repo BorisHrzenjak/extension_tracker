@@ -174,7 +174,7 @@ function createExtensionCard(extension) {
                 <span class="metric-label">Proc</span>
                 <span class="metric-proc">${m.processes}</span>
             </div>
-        </div>` : `<div class="extension-metrics"><span class="metric-proc" style="font-size:0.78rem">No active processes</span></div>`;
+        </div>` : `<div class="extension-metrics"><span class="metric-proc">no active processes</span></div>`;
 
     return `
         <div class="extension-card ${extension.enabled ? '' : 'disabled'}">
@@ -182,14 +182,14 @@ function createExtensionCard(extension) {
             <div class="extension-info">
                 <div class="extension-name">${escapeHtml(extension.name)}</div>
                 <div class="extension-meta">
-                    <span>📦 v${extension.version}</span>
-                    <span>🆔 ${extension.id.substring(0, 8)}...</span>
-                    <span>🔐 ${extension.permissions?.length || 0} perms</span>
+                    <span>v${extension.version}</span>
+                    <span>id:${extension.id.substring(0, 8)}…</span>
+                    <span>${extension.permissions?.length || 0} perms</span>
                 </div>
                 ${metricsHtml}
             </div>
             <span class="extension-status ${extension.enabled ? 'enabled' : 'disabled'}">
-                ${extension.enabled ? 'Enabled' : 'Disabled'}
+                ${extension.enabled ? 'ACTIVE' : 'OFF'}
             </span>
             <div class="extension-size">${(extension.size || 0).toFixed(2)} MB</div>
         </div>
@@ -296,17 +296,17 @@ function showExtensionDetails(extension) {
             <img src="${iconUrl}" alt="${extension.name}" class="modal-icon">
             <div class="modal-title">
                 <h2>${escapeHtml(extension.name)}</h2>
-                <div class="modal-id">ID: ${extension.id}</div>
-                <div class="modal-id">Version: ${extension.version}</div>
+                <div class="modal-id">id: ${extension.id}</div>
+                <div class="modal-id">version: ${extension.version}</div>
             </div>
         </div>
-        
+
         <div class="detail-section">
-            <h3>📊 General Information</h3>
+            <h3>General Information</h3>
             <div class="detail-grid">
                 <div class="detail-item">
                     <label>Status</label>
-                    <value style="color: ${extension.enabled ? '#4ade80' : '#ef4444'}">${extension.enabled ? 'Enabled' : 'Disabled'}</value>
+                    <value style="color: ${extension.enabled ? '#57d97e' : '#e06c75'}">${extension.enabled ? 'ACTIVE' : 'OFF'}</value>
                 </div>
                 <div class="detail-item">
                     <label>Type</label>
@@ -332,7 +332,7 @@ function showExtensionDetails(extension) {
         </div>
 
         <div class="detail-section">
-            <h3>⚡ Runtime Metrics</h3>
+            <h3>Runtime Metrics</h3>
             <div class="detail-grid">
                 <div class="detail-item">
                     <label>RAM Usage</label>
@@ -353,39 +353,39 @@ function showExtensionDetails(extension) {
             </div>
             <p class="metrics-note">${extension.enabled ? '* RAM and CPU are estimated values, updated every 3 seconds.' : 'Extension is disabled — runtime metrics not available.'}</p>
         </div>
-        
+
         <div class="detail-section">
-            <h3>🔐 Permissions (${extension.permissions?.length || 0})</h3>
+            <h3>Permissions (${extension.permissions?.length || 0})</h3>
             <div class="permissions-list">
-                ${(extension.permissions || []).map(p => `<div class="permission-item">${p}</div>`).join('') || '<p style="color: #aaa">No permissions</p>'}
+                ${(extension.permissions || []).map(p => `<div class="permission-item">${p}</div>`).join('') || '<p style="color:#48525f">no permissions</p>'}
             </div>
         </div>
-        
+
         <div class="detail-section">
-            <h3>🌐 Host Permissions (${extension.hostPermissions?.length || 0})</h3>
+            <h3>Host Permissions (${extension.hostPermissions?.length || 0})</h3>
             <div class="permissions-list">
-                ${(extension.hostPermissions || []).map(h => `<div class="permission-item">${h}</div>`).join('') || '<p style="color: #aaa">No host permissions</p>'}
+                ${(extension.hostPermissions || []).map(h => `<div class="permission-item">${h}</div>`).join('') || '<p style="color:#48525f">no host permissions</p>'}
             </div>
         </div>
-        
+
         ${extension.description ? `
         <div class="detail-section">
-            <h3>📝 Description</h3>
-            <p style="color: #aaa; line-height: 1.6;">${escapeHtml(extension.description)}</p>
+            <h3>Description</h3>
+            <p style="color:#b0bcc8; line-height:1.65; font-size:11.5px;">${escapeHtml(extension.description)}</p>
         </div>
         ` : ''}
-        
+
         ${extension.homepageUrl ? `
         <div class="detail-section">
-            <h3>🔗 Homepage</h3>
-            <a href="${extension.homepageUrl}" target="_blank" style="color: #e94560;">${extension.homepageUrl}</a>
+            <h3>Homepage</h3>
+            <a href="${extension.homepageUrl}" target="_blank" style="color:#e8a045; font-size:11.5px;">${extension.homepageUrl}</a>
         </div>
         ` : ''}
-        
+
         ${extension.updateUrl ? `
         <div class="detail-section">
-            <h3>🔄 Update URL</h3>
-            <div style="color: #aaa; font-size: 0.9rem;">${extension.updateUrl}</div>
+            <h3>Update URL</h3>
+            <div style="color:#48525f; font-size:10.5px;">${extension.updateUrl}</div>
         </div>
         ` : ''}
     `;
