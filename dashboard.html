@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Tracker Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🔍 Extension Tracker Dashboard</h1>
+                <p class="subtitle">Detailed analysis of all installed Chrome extensions</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="total-extensions">0</span>
+                    <span class="stat-label">Total Extensions</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="active-extensions">0</span>
+                    <span class="stat-label">Active</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="inactive-extensions">0</span>
+                    <span class="stat-label">Inactive</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="total-size">0 MB</span>
+                    <span class="stat-label">Total Size</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="🔍 Search extensions...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="enabled">Enabled</button>
+                <button class="filter-btn" data-filter="disabled">Disabled</button>
+            </div>
+            <div class="actions">
+                <button id="advanced-filter-toggle" class="action-btn">⚙️ Filters</button>
+                <button id="refresh-btn" class="action-btn">🔄 Refresh</button>
+                <button id="export-btn" class="action-btn">📥 Export JSON</button>
+            </div>
+        </div>
+
+        <div class="advanced-filters-panel" id="advanced-filters-panel">
+            <div class="advanced-filters-grid">
+                <div class="filter-group">
+                    <label class="filter-label">Size (MB)</label>
+                    <div class="filter-inputs">
+                        <input type="number" id="size-min" placeholder="Min" min="0" step="0.1">
+                        <span class="filter-sep">–</span>
+                        <input type="number" id="size-max" placeholder="Max" min="0" step="0.1">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">RAM (MB)</label>
+                    <div class="filter-inputs">
+                        <input type="number" id="ram-min" placeholder="Min" min="0" step="1">
+                        <span class="filter-sep">–</span>
+                        <input type="number" id="ram-max" placeholder="Max" min="0" step="1">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">CPU (%)</label>
+                    <div class="filter-inputs">
+                        <input type="number" id="cpu-min" placeholder="Min" min="0" max="100" step="0.1">
+                        <span class="filter-sep">–</span>
+                        <input type="number" id="cpu-max" placeholder="Max" min="0" max="100" step="0.1">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Permissions</label>
+                    <select id="permission-filter" class="filter-select">
+                        <option value="all">All Levels</option>
+                        <option value="low">Low (&lt; 3)</option>
+                        <option value="medium">Medium (3–5)</option>
+                        <option value="high">High (&gt; 5)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Processes</label>
+                    <select id="process-filter" class="filter-select">
+                        <option value="all">Any</option>
+                        <option value="active">Has Processes</option>
+                        <option value="none">No Processes</option>
+                    </select>
+                </div>
+                <button id="clear-filters-btn" class="action-btn">✕ Clear All</button>
+            </div>
+            <div class="filter-result-count" id="filter-result-count"></div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="main-content">
+                <div class="section-header">
+                    <h2>📦 Installed Extensions</h2>
+                    <div class="sort-controls">
+                        <label>Sort by:</label>
+                        <select id="sort-select">
+                            <option value="name">Name</option>
+                            <option value="size">Size</option>
+                            <option value="ram">RAM Usage</option>
+                            <option value="cpu">CPU Usage</option>
+                            <option value="processes">Processes</option>
+                            <option value="enabled">Status</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="extensions-list" class="extensions-list">
+                    <!-- Extension cards will be inserted here -->
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="chart-container">
+                    <h3>📊 Resource Usage</h3>
+                    <div id="resource-chart" class="simple-chart">
+                        <div class="chart-bar">
+                            <div class="bar enabled" id="enabled-bar"></div>
+                            <div class="bar disabled" id="disabled-bar"></div>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="dot enabled"></span> Enabled: <span id="enabled-count">0</span></span>
+                            <span class="legend-item"><span class="dot disabled"></span> Disabled: <span id="disabled-count">0</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>🎯 Permission Levels</h3>
+                    <div id="type-chart" class="permission-levels">
+                        <div class="level-item">
+                            <span class="level-label">Low (&lt; 3)</span>
+                            <div class="level-bar"><div class="bar-fill low" id="low-bar"></div></div>
+                            <span class="level-count" id="low-count">0</span>
+                        </div>
+                        <div class="level-item">
+                            <span class="level-label">Medium (3-5)</span>
+                            <div class="level-bar"><div class="bar-fill medium" id="medium-bar"></div></div>
+                            <span class="level-count" id="medium-count">0</span>
+                        </div>
+                        <div class="level-item">
+                            <span class="level-label">High (&gt; 5)</span>
+                            <div class="level-bar"><div class="bar-fill high" id="high-bar"></div></div>
+                            <span class="level-count" id="high-count">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="permissions-summary">
+                    <h3>🔐 Common Permissions</h3>
+                    <div id="permissions-list">
+                        <!-- Permissions will be listed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="extension-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <div id="modal-body">
+                    <!-- Detailed extension info will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
