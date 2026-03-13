@@ -2,6 +2,9 @@
 
 A comprehensive Chrome extension that provides detailed information about all your installed Chrome extensions, including their sizes, resource usage, permissions, and more.
 
+<img width="1919" height="907" alt="image" src="https://github.com/user-attachments/assets/e3f173c3-6593-473e-8537-d4cac3b0b823" />
+
+
 ## Features
 
 ### 📊 Detailed Dashboard
